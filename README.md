@@ -1,46 +1,65 @@
-# Fluid Tempo Suite v1.0
+# Fluid Tempo Suite
 
-Automatic tempo mapping and audio tempo flattening for REAPER. Two independent Lua ReaScripts designed for live recordings, remixes, mashups and DJ edits.
+Tempo mapping and audio flattening for REAPER. Two separate Lua scripts for live recordings, remixes, mashups and DJ edits.
+
+**[Download the latest release](https://github.com/djsubject/Fluid-Tempo-Suite/releases/latest)** · **[Read the illustrated manual (PDF)](Documentation/Fluid_Tempo_Suite_v1.1_User_Manual.pdf)**
 
 ![Fluid Tempo Mapper](Screenshots/Main%20GUI%20showing%20an%20analysed%20waveform.png)
 
-## Fluid Tempo Mapper
+## Which files do I need?
 
-- Fixed and variable tempo analysis with Full Mix, Drum Focus, HPSS and Hybrid modes.
-- Interactive waveform, audition, manual downbeats and manual/Relax anchors.
-- Create editable REAPER tempo maps or correct audio using native stretch markers.
-- Batch stem processing and reusable stretch maps.
+| File | What it does |
+|---|---|
+| `Fluid_Tempo_Mapper_v1.1.lua` | Finds the tempo, follows live playing, makes REAPER tempo maps and stretches audio or stems to a fixed BPM. |
+| `Fluid_Tempo_Flattener_v1.0.lua` | Turns a tempo map already in your project into fixed-tempo audio. |
 
-## Fluid Tempo Flattener
+`Fluid_Tempo_Mapper_v1.0.lua` is the older version, kept in case you need it.
+
+## What's new in Mapper 1.1
+
+- **Whole-song beat tracking.** Mapper weighs up the complete song, so it can find its way back after fills, pushes and drum breaks.
+- **HPSS in the background.** Much faster, with a progress bar and cancel button. REAPER stays usable.
+- **Drum stem guide.** Take the timing from an isolated drum stem while mapping the full mix.
+- **Dotted rhythms.** Dancehall and other 3-3-2 rhythms are less likely to be read about a third too fast.
+- **Easier stem stretching.** Stems can have loop source on, or be a little longer or shorter than the original. If one is skipped, Mapper tells you why.
+
+![Analysis mode menu](Screenshots/Analysis%20mode%20selection%20menu.png)
+
+## Install
+
+1. Download the two `.lua` files and keep them in a permanent folder.
+2. In REAPER, open **Actions > Show action list**.
+3. Choose **New action > Load ReaScript** and select a script. Repeat for the other one.
+4. Search the action list for "Fluid Tempo" and run it.
+
+Tested in REAPER on Windows 11. Other systems have not been checked. The optional js_ReaScriptAPI extension adds a normal Save window for stretch maps.
+
+## Quick start
+
+1. Select one audio item and run Mapper.
+2. Choose **HPSS** from the analysis mode menu.
+3. Check the BPM. Use **Half** or **Double** if needed.
+4. Click on beat one of a clear bar and press **Set Downbeat**.
+5. Press **Analyse Fluid Tempo**, then listen to the start, middle and end with the click.
+6. Press **Apply Fluid Map** to make REAPER follow the recording, or use a **Stretch** button to correct the audio to a fixed BPM.
+
+If the click stays tight all the way through on **Fixed Grid**, the song has a fixed tempo and does not need Fluid.
+
+## Flattener
 
 ![Fluid Tempo Flattener](Screenshots/Main%20GUI%20with%20several%20selected%20stems.png)
 
-Convert an existing project tempo map into native stretch markers across selected audio items, preserving pitch and relative stem timing at a suggested or custom target BPM.
+Use Flattener when the project already has a tempo map. It stretches the selected items to one BPM and keeps their pitch.
 
-## Installation
+## Before you start
 
-Download the two Lua scripts. In REAPER open Actions > Show action list > New action > Load ReaScript, select the scripts and run them from the action list. The scripts are independent. Tested on Windows; other platforms have not been verified. The optional js_ReaScriptAPI extension provides a native save dialog for stretch maps.
+- Work in a saved copy of your project.
+- Fluid mapping, stretching and flattening are for 4/4 only.
+- Flattener removes every tempo marker in the project, which can affect other items and automation.
+- Sudden tempo jumps and sections without drums may need an anchor.
 
-## Documentation
+The manual has the full list of limits and a troubleshooting page.
 
-[Illustrated user manual (PDF)](Documentation/Fluid_Tempo_Suite_v1.0_User_Manual.pdf)
+## Licence and credits
 
-## Typical workflow
-
-1. Select the original audio and analyse it in Mapper.
-2. Apply the fluid tempo map and refine it in REAPER if needed.
-3. Select the audio or stems and use Flattener to convert to a fixed BPM.
-
-Alternatively use Mapper's Stretch to Fixed BPM function directly.
-
-## Stretch Map Menu
-
-This menu copies existing native stretch markers from a corrected audio item, saves or loads `.ftm` files and transfers corrections to compatible items. It does **not** save the current analysis, project tempo map or audio. Copy or load a map before saving. Save the REAPER project to preserve its tempo map.
-
-## Limitations and safety
-
-Use a saved project copy. Flattener removes all project tempo markers, which may affect unselected items and automation. Current fluid mapping and flattening workflows are intended for 4/4; Flattener does not support items with existing stretch markers or repeating/section sources. Automatic detection may need manual BPM or anchor correction. See the manual for details.
-
-## Community
-
-Developed with assistance from ChatGPT and tested in real-world DJ and remix workflows. Feedback and contributions are welcome. Licence to be confirmed by the maintainer before public release.
+Released under the [BSD Zero Clause License](LICENSE). Made by djsubject for real DJ and remix work, with help from ChatGPT and Claude. Problems and ideas are welcome in Issues.
